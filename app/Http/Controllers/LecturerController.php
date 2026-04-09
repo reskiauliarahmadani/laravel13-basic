@@ -8,15 +8,23 @@ use Illuminate\Http\Request;
 
 class LecturerController extends Controller
 {
+    /**
+     * Display a listing of the resource.
+     */
     public function index()
     {
+        $lecturer = Lecturer::latest()->filter(request(['keyword', 'department_id']));
+
         return view('lecturer.index', [
             'title'      => 'Lecturer',
             'departments' => Department::latest()->get(),
-            'lecturers'  => Lecturer::latest()->get(),
+            'lecturers'  => $lecturer->paginate(5)->withQueryString(),
         ]);
     }
 
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
         return view('lecturer.create', [
@@ -25,6 +33,9 @@ class LecturerController extends Controller
         ]);
     }
 
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
         $validated = $request->validate([
@@ -42,6 +53,9 @@ class LecturerController extends Controller
         return to_route('lecturer.index')->withSuccess('Data berhasil ditambahkan');
     }
 
+    /**
+     * Display the specified resource.
+     */
     public function show(Lecturer $lecturer)
     {
         return view('lecturer.show', [
@@ -50,6 +64,9 @@ class LecturerController extends Controller
         ]);
     }
 
+    /**
+     * Show the form for editing the specified resource.
+     */
     public function edit(Lecturer $lecturer)
     {
         return view('lecturer.edit', [
@@ -59,6 +76,9 @@ class LecturerController extends Controller
         ]);
     }
 
+    /**
+     * Update the specified resource in storage.
+     */
     public function update(Request $request, Lecturer $lecturer)
     {
         $validated = $request->validate([
@@ -76,6 +96,9 @@ class LecturerController extends Controller
         return to_route('lecturer.index')->withSuccess('Data berhasil diubah');
     }
 
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy(Lecturer $lecturer)
     {
         $lecturer->delete();
